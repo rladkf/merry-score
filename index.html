@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2학년 2학기 정보 수행평가 점수 조회</title>
+  <meta name="description" content="🎄 Merry Score Check 🎁 반·번호·성명·인증번호로 내 수행평가 점수를 확인해요.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Merry Score Check">
+  <meta property="og:title" content="2학년 2학기 정보 수행평가 점수 조회">
+  <meta property="og:description" content="🎄 Merry Score Check 🎁 반·번호·성명·인증번호로 내 점수를 확인해요.">
+  <!-- ▼▼▼ 바꿀 곳은 이 한 줄 ▼▼▼ -->
+  <meta property="og:image" content="https://GITHUB아이디.github.io/merry-score/og.png">
+  <!-- ▲▲▲ -->
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;box-sizing:border-box;
+      font-family:system-ui,'Malgun Gothic',sans-serif;color:#fff;text-align:center;
+      background:linear-gradient(135deg,#093a29 0%,#11593f 30%,#3b3a25 55%,#7d1d15 78%,#b30000 100%)}
+    a{background:#eaf6ee;color:#14532d;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none}
+    #check{background:#fff;color:#1f2937;border-radius:16px;padding:20px;max-width:640px;width:100%;text-align:left;line-height:1.6}
+    #check img{width:100%;border-radius:10px;margin:10px 0;background:#eee;min-height:40px}
+    code{word-break:break-all;background:#f3f4f6;padding:2px 6px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <p id="moving">🎅 점수 조회 페이지로 이동하는 중이에요…</p>
+  <a id="go" href="https://script.google.com/macros/s/AKfycbzmWXI_hn7dxTS-UAhSDNa2EJNJ7wlnQsCp_6-GGxskDxcq8YrSjQJt56tN0fNO2eTL/exec">바로 이동하기 🎄</a>
+
+  <div id="check" hidden>
+    <h3>🔍 카카오톡 미리보기 점검</h3>
+    <p>og:image 주소: <code id="u"></code></p>
+    <img id="ogimg" alt="미리보기 이미지">
+    <p id="result">확인 중…</p>
+  </div>
+
+  <script>
+    const exec = document.getElementById('go').href;
+    if (location.search.indexOf('check') !== -1) {
+      // 점검 모드: 주소 끝에 ?check 를 붙여서 열면 이동하지 않고 이미지 연결 상태를 보여줘요
+      document.getElementById('moving').hidden = true;
+      document.getElementById('check').hidden = false;
+      const u = document.querySelector('meta[property="og:image"]').content;
+      const out = document.getElementById('result');
+      document.getElementById('u').textContent = u;
+      const warn = [];
+      if (u.indexOf('GITHUB아이디') !== -1) warn.push('❌ og:image 주소의 "GITHUB아이디"를 본인 아이디로 바꾸지 않았어요.');
+      if (u.indexOf('https://' + location.host) !== 0) warn.push('⚠️ og:image 주소가 지금 이 페이지 주소(' + location.host + ')와 달라요. 아이디/저장소 이름을 확인하세요.');
+      const img = document.getElementById('ogimg');
+      img.onload = () => { out.innerHTML = warn.concat('✅ 이미지 정상 연결 (' + img.naturalWidth + '×' + img.naturalHeight + ')').join('<br>'); };
+      img.onerror = () => { out.innerHTML = warn.concat('❌ 이미지를 불러올 수 없어요. 저장소에 og.png 파일이 정확한 이름으로(소문자, 최상위 위치) 올라가 있는지 확인하세요.').join('<br>'); };
+      img.src = u;
+    } else {
+      location.replace(exec);
+    }
+  </script>
+</body>
+</html>
